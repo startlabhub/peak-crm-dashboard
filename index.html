@@ -60,6 +60,11 @@
   .btnrow{display:flex;gap:8px;margin-top:8px}
   #aiStatus{font-size:12px;margin-top:8px;color:var(--mut)}
   footer{text-align:center;color:var(--mut);font-size:11px;margin-top:18px;padding-bottom:10px}
+  .job{cursor:pointer}
+  .job .det{display:none;background:var(--card2);border-radius:9px;padding:9px 11px;margin-top:7px;font-size:12.5px;line-height:1.55}
+  .job.open .det{display:block}
+  .job .arr{color:var(--mut);font-size:11px;margin-left:4px}
+  .job.open .arr{color:var(--amber)}
   .muted{color:var(--mut);font-size:12px}
 </style>
 </head>
@@ -197,19 +202,22 @@
 <!-- ОБЪЕКТЫ -->
 <section class="card" id="jobs">
   <h2><span class="dot" style="background:var(--blue)"></span>Объекты</h2>
-  <div style="padding:7px 0">
-    <div class="row" style="border:none;padding:2px 0"><span>Kitchen · Roseville</span><span class="muted">68%</span></div>
+  <div class="job" style="padding:7px 0" onclick="this.classList.toggle('open')">
+    <div class="row" style="border:none;padding:2px 0"><span>Kitchen · Roseville<span class="arr">▸</span></span><span class="muted">68%</span></div>
     <div class="prog"><i style="width:68%"></i></div>
+    <div class="det">Цена контракта: $42 500<br>Затраты: $28 900 (материалы $17 200 · работа $9 800 · прочее $1 900)<br>Маржа: $13 600 (32%)<br>Оплачено: $21 250 · остаток $21 250</div>
   </div>
-  <div style="padding:7px 0">
-    <div class="row" style="border:none;padding:2px 0"><span>Bathroom · Folsom</span><span class="muted">35%</span></div>
+  <div class="job" style="padding:7px 0" onclick="this.classList.toggle('open')">
+    <div class="row" style="border:none;padding:2px 0"><span>Bathroom · Folsom<span class="arr">▸</span></span><span class="muted">35%</span></div>
     <div class="prog"><i style="width:35%"></i></div>
+    <div class="det">Цена контракта: $18 400<br>Затраты сейчас: $6 300 · план $11 750<br>Маржа: план 36%<br>Оплачено: $9 200 · остаток $9 200</div>
   </div>
-  <div style="padding:7px 0">
-    <div class="row" style="border:none;padding:2px 0"><span>ADU · Sacramento (генподряд)</span><span class="muted">12%</span></div>
+  <div class="job" style="padding:7px 0" onclick="this.classList.toggle('open')">
+    <div class="row" style="border:none;padding:2px 0"><span>ADU · Sacramento (генподряд)<span class="arr">▸</span></span><span class="muted">12%</span></div>
     <div class="prog"><i style="width:12%"></i></div>
+    <div class="det">Смета генподрядчика: $96 000<br>Доля Peak 75%: $72 000 (свои объекты — 100%)<br>Затраты сейчас: $8 600<br>Аванс получен: $14 400</div>
   </div>
-  <div class="muted" style="margin-top:8px">Прогресс, фото с объекта и заметки бригады попадают сюда и сразу идут в контент для соцсетей.</div>
+  <div class="muted" style="margin-top:8px">Нажмите на объект — раскроются деньги: цена, затраты, маржа, оплаты. Прогресс, фото с объекта и заметки бригады попадают сюда и сразу идут в контент для соцсетей.</div>
 </section>
 
 <footer>
