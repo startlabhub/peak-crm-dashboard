@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Peak Construction — CRM: главный экран (демо-макет)</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#171a21; --card2:#1d212b; --line:#2a2f3a;
+    --txt:#e8eaf0; --mut:#9aa3b2; --amber:#f5a623; --green:#3ddc84;
+    --blue:#5b9dff; --red:#ff6b6b; --violet:#9b7bff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg);color:var(--txt);line-height:1.45;
+    max-width:480px;margin:0 auto;padding:0 12px 90px;
+  }
+  header{padding:18px 4px 10px;display:flex;align-items:center;justify-content:space-between}
+  header h1{font-size:19px;font-weight:700}
+  header .sub{font-size:12px;color:var(--mut);margin-top:2px}
+  .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--amber),#d97e06);
+        display:flex;align-items:center;justify-content:center;font-weight:800;color:#111;font-size:15px}
+  nav.chips{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;
+    display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  nav.chips a{flex:0 0 auto;font-size:12.5px;color:var(--txt);text-decoration:none;
+    background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px;margin:12px 0;scroll-margin-top:64px}
+  .card h2{font-size:14px;font-weight:700;letter-spacing:.3px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+  .row:first-of-type{border-top:none}
+  .tag{font-size:11px;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .t-green{background:rgba(61,220,132,.15);color:var(--green)}
+  .t-amber{background:rgba(245,166,35,.15);color:var(--amber)}
+  .t-blue{background:rgba(91,157,255,.15);color:var(--blue)}
+  .t-red{background:rgba(255,107,107,.15);color:var(--red)}
+  .t-violet{background:rgba(155,123,255,.16);color:var(--violet)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:4px}
+  .kpi{background:var(--card2);border-radius:10px;padding:9px 8px;text-align:center}
+  .kpi b{display:block;font-size:16px}
+  .kpi span{font-size:10.5px;color:var(--mut)}
+  .bars{display:flex;align-items:flex-end;gap:5px;height:74px;margin-top:10px;padding:0 2px}
+  .bars .b{flex:1;height:100%;background:var(--card2);border-radius:4px 4px 0 0;position:relative;overflow:hidden}
+  .bars .b i{position:absolute;inset:auto 0 0 0;background:var(--blue);border-radius:4px 4px 0 0}
+  .bars .b.a i{background:var(--amber)}
+  .bars .b.g i{background:var(--green)}
+  .lbls{display:flex;gap:5px;font-size:9px;color:var(--mut);margin-top:4px}
+  .lbls span{flex:1;text-align:center}
+  .prog{height:7px;background:var(--card2);border-radius:99px;overflow:hidden;margin:5px 0 2px}
+  .prog i{display:block;height:100%;background:var(--amber);border-radius:99px}
+  .msg{background:var(--card2);border-radius:10px;padding:10px 11px;font-size:13px;margin:8px 0}
+  .msg .who{font-size:11px;color:var(--mut);margin-bottom:4px}
+  .msg.ai{border:1px solid rgba(155,123,255,.4)}
+  .btn{display:inline-block;border:none;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  .btn-ok{background:var(--green);color:#062b16}
+  .btn-edit{background:var(--card);border:1px solid var(--line);color:var(--txt)}
+  .btnrow{display:flex;gap:8px;margin-top:8px}
+  #aiStatus{font-size:12px;margin-top:8px;color:var(--mut)}
+  footer{text-align:center;color:var(--mut);font-size:11px;margin-top:18px;padding-bottom:10px}
+  .muted{color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Peak Construction</h1>
+    <div class="sub">CRM · главный экран · панель управления</div>
+  </div>
+  <div class="logo">PC</div>
+</header>
+
+<nav class="chips">
+  <a href="#control">Процессы</a>
+  <a href="#social">Соцсети</a>
+  <a href="#seo">SEO</a>
+  <a href="#ads">Реклама</a>
+  <a href="#ai">AI-ассистент</a>
+  <a href="#dds">ДДС</a>
+  <a href="#jobs">Объекты</a>
+</nav>
+
+<!-- КОНТРОЛЬНАЯ ПАНЕЛЬ ПРОЦЕССОВ -->
+<section class="card" id="control">
+  <h2><span class="dot" style="background:var(--green)"></span>Контрольная панель процессов</h2>
+  <div class="kpis">
+    <div class="kpi"><b>7</b><span>новых лидов</span></div>
+    <div class="kpi"><b>3</b><span>сметы в работе</span></div>
+    <div class="kpi"><b>5</b><span>активных объектов</span></div>
+  </div>
+  <div class="row"><span>Лид → ответ клиенту</span><span class="tag t-red">ждёт 2 ч</span></div>
+  <div class="row"><span>Смета «Kitchen remodel»</span><span class="tag t-amber">на проверке</span></div>
+  <div class="row"><span>График бригады, неделя</span><span class="tag t-green">ok</span></div>
+  <div class="row"><span>Публикации соцсетей</span><span class="tag t-blue">2 запланированы</span></div>
+  <div class="row"><span>Рекламные кампании</span><span class="tag t-green">3 активны</span></div>
+</section>
+
+<!-- СОЦСЕТИ -->
+<section class="card" id="social">
+  <h2><span class="dot" style="background:var(--violet)"></span>Соцсети: публикации</h2>
+  <div class="row"><span>До/после: bathroom, Roseville</span><span class="tag t-amber">на подтверждении</span></div>
+  <div class="row"><span>Видео: ход объекта, неделя 48</span><span class="tag t-blue">черновик AI</span></div>
+  <div class="row"><span>Отзыв клиента (5★)</span><span class="tag t-green">запланировано пн 9:00</span></div>
+  <div class="muted" style="margin-top:8px">AI готовит черновики постов из фото объекта. Публикация — только после подтверждения человеком.</div>
+</section>
+
+<!-- SEO -->
+<section class="card" id="seo">
+  <h2><span class="dot" style="background:var(--blue)"></span>SEO-продвижение</h2>
+  <div class="kpis">
+    <div class="kpi"><b>12</b><span>запросов в топ-10</span></div>
+    <div class="kpi"><b>+34%</b><span>трафик за 90 дн</span></div>
+    <div class="kpi"><b>9</b><span>лидов из поиска</span></div>
+  </div>
+  <div class="bars">
+    <div class="b"><i style="height:30%"></i></div>
+    <div class="b"><i style="height:38%"></i></div>
+    <div class="b"><i style="height:36%"></i></div>
+    <div class="b"><i style="height:48%"></i></div>
+    <div class="b"><i style="height:55%"></i></div>
+    <div class="b"><i style="height:52%"></i></div>
+    <div class="b"><i style="height:66%"></i></div>
+    <div class="b"><i style="height:78%"></i></div>
+  </div>
+  <div class="lbls"><span>сен</span><span></span><span>окт</span><span></span><span>ноя</span><span></span><span>дек</span><span></span></div>
+  <div class="muted" style="margin-top:8px">Задачи для подрядчика по SEO ставятся прямо из CRM, результат виден на этом экране.</div>
+</section>
+
+<!-- РЕКЛАМА -->
+<section class="card" id="ads">
+  <h2><span class="dot" style="background:var(--amber)"></span>Реклама: активные кампании</h2>
+  <div class="row"><span>Google Ads · kitchen remodel</span><span class="tag t-green">$41 / лид</span></div>
+  <div class="row"><span>Google Ads · bathroom</span><span class="tag t-green">$38 / лид</span></div>
+  <div class="row"><span>Meta · retargeting</span><span class="tag t-amber">пауза?</span></div>
+  <div class="row"><span>Бюджет месяца: $2 400</span><span class="tag t-blue">израсходовано 58%</span></div>
+  <div class="muted" style="margin-top:8px">CRM связывает расход с реальными сделками: видно стоимость не клика, а подписанного контракта.</div>
+</section>
+
+<!-- AI-АССИСТЕНТ -->
+<section class="card" id="ai">
+  <h2><span class="dot" style="background:var(--violet)"></span>AI-ассистент (copilot)</h2>
+  <div class="msg">
+    <div class="who">Клиент · Sarah M. · SMS, 10:42</div>
+    Hi! Can you send the updated estimate for the kitchen? And when could your crew start?
+  </div>
+  <div class="msg ai">
+    <div class="who">Черновик ответа · подготовил AI · модель локальная, на нашем сервере</div>
+    Hi Sarah! Sending the updated kitchen estimate today before 5 pm. The earliest crew start is Dec 8. I'll confirm the exact date once you approve the estimate.
+  </div>
+  <div class="btnrow">
+    <button class="btn btn-ok" onclick="aiDone('Подтверждено и отправлено клиенту · 10:44')">Подтвердить</button>
+    <button class="btn btn-edit" onclick="aiDone('Отправлено на правку · AI перепишет черновик')">Изменить</button>
+  </div>
+  <div id="aiStatus">Ничего не отправляется без подтверждения человека (принцип v1).</div>
+</section>
+
+<!-- ДДС -->
+<section class="card" id="dds">
+  <h2><span class="dot" style="background:var(--green)"></span>Деньги (ДДС) · автоматически</h2>
+  <div class="kpis">
+    <div class="kpi"><b>$48.2k</b><span>на счетах</span></div>
+    <div class="kpi"><b>+$31.5k</b><span>приток, нояб.</span></div>
+    <div class="kpi"><b>−$24.8k</b><span>отток, нояб.</span></div>
+  </div>
+  <div class="bars">
+    <div class="b g"><i style="height:45%"></i></div>
+    <div class="b g"><i style="height:52%"></i></div>
+    <div class="b g"><i style="height:40%"></i></div>
+    <div class="b g"><i style="height:63%"></i></div>
+    <div class="b a"><i style="height:58%"></i></div>
+    <div class="b a"><i style="height:71%"></i></div>
+    <div class="b a"><i style="height:49%"></i></div>
+    <div class="b a"><i style="height:66%"></i></div>
+  </div>
+  <div class="lbls"><span>нед 48</span><span>49</span><span>50</span><span>51</span><span>52</span><span>1</span><span>2</span><span>3</span></div>
+  <div class="muted" style="margin-top:8px">Зелёное — факт, жёлтое — прогноз 13 недель. Оплаты от генподрядчика делятся 60/75 автоматически, свои объекты — 100%.</div>
+</section>
+
+<!-- ОБЪЕКТЫ -->
+<section class="card" id="jobs">
+  <h2><span class="dot" style="background:var(--blue)"></span>Объекты</h2>
+  <div style="padding:7px 0">
+    <div class="row" style="border:none;padding:2px 0"><span>Kitchen · Roseville</span><span class="muted">68%</span></div>
+    <div class="prog"><i style="width:68%"></i></div>
+  </div>
+  <div style="padding:7px 0">
+    <div class="row" style="border:none;padding:2px 0"><span>Bathroom · Folsom</span><span class="muted">35%</span></div>
+    <div class="prog"><i style="width:35%"></i></div>
+  </div>
+  <div style="padding:7px 0">
+    <div class="row" style="border:none;padding:2px 0"><span>ADU · Sacramento (генподряд)</span><span class="muted">12%</span></div>
+    <div class="prog"><i style="width:12%"></i></div>
+  </div>
+  <div class="muted" style="margin-top:8px">Прогресс, фото с объекта и заметки бригады попадают сюда и сразу идут в контент для соцсетей.</div>
+</section>
+
+<footer>
+  Демо-макет главного экрана · все данные примерные<br>
+  Этап 1: CRM + ДДС + AI-ассистент · Этап 2 (обсуждается): соцсети, SEO, реклама на одном экране
+</footer>
+
+<script>
+function aiDone(t){document.getElementById('aiStatus').textContent=t;}
+</script>
+</body>
+</html>
